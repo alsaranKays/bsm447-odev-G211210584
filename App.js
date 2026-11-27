@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, Pressable, StyleSheet, Text } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -33,6 +34,7 @@ const navigationTheme = {
 
 function MainTabs() {
   const { savedPoems } = useFavorites();
+  const { bottom } = useSafeAreaInsets();
 
   return (
     <Tab.Navigator
@@ -40,7 +42,8 @@ function MainTabs() {
         headerShown: false,
         tabBarActiveTintColor: colors.wine,
         tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
+        tabBarStyle: { height: 58 + bottom },
+        tabBarLabelStyle: { fontSize: 12, lineHeight: 16, fontWeight: '600' },
         tabBarBadgeStyle: { backgroundColor: colors.wine, color: '#FFFFFF' },
         tabBarIcon: ({ color }) => (
           <Image
@@ -96,6 +99,6 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  back: { minHeight: 44, minWidth: 48, justifyContent: 'center' },
+  back: { minHeight: 44, minWidth: 48, justifyContent: 'center', paddingHorizontal: 12 },
   backLabel: { color: colors.wine, fontSize: 16, fontWeight: '700' },
 });

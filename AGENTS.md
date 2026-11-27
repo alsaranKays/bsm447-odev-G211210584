@@ -25,9 +25,9 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- Keep the assignment's React Navigation structure in `App.js`. The root Native Stack contains `MainTabs` and `Detay`. The bottom tabs contain `Liste` and `Kaydedilenler`.
+- Pass the selected poem to `Detay` through `route.params`.
+- Docs: https://reactnavigation.org/docs/nesting-navigators/
 
 ## Building with EAS
 
