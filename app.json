@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "BSM447-SiirAntolojisi",
-    "slug": "BSM447-SiirAntolojisi",
+    "name": "Şiir Antolojisi",
+    "slug": "bsm447-siirantolojisi",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,15 +10,26 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.alsarankays.siirantolojisi",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#762D49",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F8F3E9",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 150
+        }
+      ],
+      "expo-status-bar"
+    ]
   }
 }
