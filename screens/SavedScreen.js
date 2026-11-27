@@ -1,33 +1,43 @@
-
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useFavorites } from '../FavoritesContext';
+import PoemCard from '../PoemCard';
+import { shared } from '../theme';
 
-export default function SavedScreen() {
+/** @param {{ navigation: import('../App').PoemNavigation }} props */
+export default function SavedScreen({ navigation }) {
+  const { savedPoems, changeSavedPoem } = useFavorites();
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Kaydedilenler</Text>
-      <Text style={styles.message}>
-        No saved poems yet.
-      </Text>
-    </View>
+    <SafeAreaView edges={['top', 'left', 'right']} style={shared.screen}>
+      <View style={[shared.column, styles.content]}>
+        <Text accessibilityRole="header" style={shared.title}>Kaydedilenler</Text>
+        <Text accessibilityLiveRegion="polite" style={[shared.muted, styles.count]}>
+          {savedPoems.length} şiir
+        </Text>
+        <FlatList
+          data={savedPoems}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.list}
+          renderItem={({ item }) => (
+            <PoemCard
+              poem={item}
+              onOpen={() => navigation.navigate('Detay', { poem: item })}
+              onRemove={() => changeSavedPoem(item, false)}
+            />
+          )}
+          ListEmptyComponent={
+            <Text style={shared.empty}>Henüz şiir kaydetmediniz. Bir şiirin detayından kaydedebilirsiniz.</Text>
+          }
+        />
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F8F5F0',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 12,
-  },
-  message: {
-    fontSize: 16,
-    color: '#777777',
-  },
+  content: { flex: 1, paddingHorizontal: 20, paddingTop: 22 },
+  count: { marginTop: 7, marginBottom: 12 },
+  list: { paddingBottom: 10 },
 });

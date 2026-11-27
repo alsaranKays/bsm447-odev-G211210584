@@ -1,127 +1,65 @@
-
 import React from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-} from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useFavorites } from '../FavoritesContext';
+import { PoemMetadata } from '../PoemCard';
+import { colors, serif, shared } from '../theme';
 
+/** @param {import('@react-navigation/native-stack').NativeStackScreenProps<import('../App').StackRoutes, 'Detay'>} props */
 export default function DetailScreen({ route }) {
-  // Receive the selected poem from ListScreen
   const { poem } = route.params;
-
-  // Determine whether the poem is short or long
-  const isShort = Number(poem.linecount) <= 14;
+  const { savedPoems, changeSavedPoem } = useFavorites();
+  const isSaved = savedPoems.some((item) => item.id === poem.id);
 
   return (
-    <ScrollView style={styles.container}>
-      <View style={styles.card}>
-
-        {/* Poem title */}
-        <Text style={styles.title}>
-          {poem.title}
-        </Text>
-
-        {/* Author */}
-        <Text style={styles.author}>
-          By {poem.author}
-        </Text>
-
-        {/* Number of lines */}
-        <Text style={styles.lineCount}>
-          Lines: {poem.linecount}
-        </Text>
-
-        {/* Short / Long classification */}
-        <View
-          style={[
-            styles.badge,
-            isShort ? styles.shortBadge : styles.longBadge,
-          ]}
-        >
-          <Text style={styles.badgeText}>
-            {isShort ? 'Kısa' : 'Uzun'}
-          </Text>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={shared.screen}>
+      <ScrollView contentContainerStyle={styles.scroll}>
+        <View style={[shared.column, styles.sheet]}>
+          <Text style={shared.eyebrow}>{poem.author}</Text>
+          <Text accessibilityRole="header" style={[shared.title, styles.title]}>{poem.title}</Text>
+          <PoemMetadata linecount={poem.linecount} />
+          <View style={styles.poem}>
+            {poem.lines.map((line, index) => (
+              <Text key={index} style={styles.line}>{line || ' '}</Text>
+            ))}
+          </View>
         </View>
+      </ScrollView>
 
-        {/* Full poem */}
-        <View style={styles.poemContainer}>
-          {poem.lines.map((line, index) => (
-            <Text key={index} style={styles.poemLine}>
-              {line || ' '}
+      <View style={styles.footer}>
+        <View style={shared.column}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => changeSavedPoem(poem, !isSaved)}
+            style={({ pressed }) => [
+              shared.button,
+              isSaved && styles.savedButton,
+              pressed && shared.pressed,
+            ]}
+          >
+            <Text style={[shared.buttonLabel, isSaved && styles.savedLabel]}>
+              {isSaved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
             </Text>
-          ))}
+          </Pressable>
         </View>
-
       </View>
-    </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F8F5F0',
-  },
-
-  card: {
-    backgroundColor: '#FFFFFF',
-    margin: 16,
-    padding: 20,
-    borderRadius: 12,
-  },
-
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#333333',
-    marginBottom: 12,
-  },
-
-  author: {
-    fontSize: 16,
-    color: '#777777',
-    marginBottom: 10,
-  },
-
-  lineCount: {
-    fontSize: 14,
-    color: '#555555',
-    marginBottom: 12,
-  },
-
-  badge: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 20,
-    marginBottom: 20,
-  },
-
-  shortBadge: {
-    backgroundColor: '#D7F3E3',
-  },
-
-  longBadge: {
-    backgroundColor: '#FCE5CD',
-  },
-
-  badgeText: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#333333',
-  },
-
-  poemContainer: {
-    borderTopWidth: 1,
-    borderTopColor: '#EEEEEE',
-    paddingTop: 18,
-  },
-
-  poemLine: {
+  scroll: { padding: 20 },
+  sheet: { backgroundColor: colors.surface, padding: 20, borderWidth: 1, borderColor: colors.line, borderRadius: 15 },
+  title: { fontSize: 30, marginTop: 9, marginBottom: 12 },
+  poem: { borderTopWidth: 1, borderTopColor: colors.line, marginTop: 18, paddingTop: 18 },
+  line: {
+    fontFamily: serif,
     fontSize: 17,
-    lineHeight: 28,
-    color: '#333333',
+    lineHeight: 27,
+    color: colors.ink,
+    ...Platform.select({ web: { whiteSpace: 'pre-wrap' } }),
   },
+  footer: { borderTopWidth: 1, borderTopColor: colors.line, backgroundColor: colors.surface, padding: 12 },
+  savedButton: { backgroundColor: colors.blush },
+  savedLabel: { color: colors.wine },
 });
