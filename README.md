@@ -41,6 +41,7 @@ npx expo-doctor
 npx expo install --check
 npx expo lint
 npx tsc --noEmit
+npm test
 npx expo export --platform android
 ```
 
