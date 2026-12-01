@@ -22,7 +22,7 @@ export default function ListScreen({ navigation }) {
         const data = await fetchPoems(controller.signal);
         if (active) {
           setPoems(data);
-          setStatus('ready');
+          setStatus(data.length > 0 ? 'ready' : 'empty');
         }
       } catch {
         if (active) setStatus('error');
@@ -41,6 +41,11 @@ export default function ListScreen({ navigation }) {
 
   const query = search.trim().toLowerCase();
   const filteredPoems = poems.filter((poem) => poem.title.toLowerCase().includes(query));
+
+  function retryLoading() {
+    setStatus('loading');
+    setAttempt((value) => value + 1);
+  }
 
   /** @param {import('../poems').Poem} poem */
   function openPoem(poem) {
@@ -67,17 +72,16 @@ export default function ListScreen({ navigation }) {
           </View>
         )}
 
-        {status === 'error' && (
+        {(status === 'error' || status === 'empty') && (
           <View style={shared.center}>
             <Text accessibilityRole="alert" style={styles.error}>
-              Şiirler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.
+              {status === 'empty'
+                ? 'PoetryDB henüz şiir döndürmedi.'
+                : 'Şiirler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.'}
             </Text>
             <Pressable
               accessibilityRole="button"
-              onPress={() => {
-                setStatus('loading');
-                setAttempt((value) => value + 1);
-              }}
+              onPress={retryLoading}
               style={({ pressed }) => [shared.button, pressed && shared.pressed]}
             >
               <Text style={shared.buttonLabel}>Tekrar dene</Text>
@@ -87,42 +91,34 @@ export default function ListScreen({ navigation }) {
 
         {status === 'ready' && (
           <>
-            {poems.length > 0 && (
-              <>
-                <TextInput
-                  accessibilityLabel="Şiir başlığı ara"
-                  style={styles.search}
-                  placeholder="Şiir başlığı ara"
-                  placeholderTextColor={colors.muted}
-                  value={search}
-                  onChangeText={setSearch}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  returnKeyType="search"
-                />
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={openRandomPoem}
-                  style={({ pressed }) => [shared.button, pressed && shared.pressed]}
-                >
-                  <Text style={shared.buttonLabel}>Rastgele şiir</Text>
-                </Pressable>
-                <Text accessibilityLiveRegion="polite" style={[shared.muted, styles.count]}>
-                  {filteredPoems.length} şiir
-                </Text>
-              </>
-            )}
+            <TextInput
+              accessibilityLabel="Şiir başlığı ara"
+              style={styles.search}
+              placeholder="Şiir başlığı ara"
+              placeholderTextColor={colors.muted}
+              value={search}
+              onChangeText={setSearch}
+              autoCapitalize="none"
+              autoCorrect={false}
+              returnKeyType="search"
+            />
+            <Pressable
+              accessibilityRole="button"
+              onPress={openRandomPoem}
+              style={({ pressed }) => [shared.button, pressed && shared.pressed]}
+            >
+              <Text style={shared.buttonLabel}>Rastgele şiir</Text>
+            </Pressable>
+            <Text accessibilityLiveRegion="polite" style={[shared.muted, styles.count]}>
+              {filteredPoems.length} şiir
+            </Text>
             <FlatList
               data={filteredPoems}
               keyExtractor={(item) => item.id}
               keyboardShouldPersistTaps="handled"
               contentContainerStyle={styles.list}
               renderItem={({ item }) => <PoemCard poem={item} onOpen={() => openPoem(item)} />}
-              ListEmptyComponent={
-                <Text style={shared.empty}>
-                  {poems.length === 0 ? 'PoetryDB henüz şiir döndürmedi.' : 'Sonuç bulunamadı.'}
-                </Text>
-              }
+              ListEmptyComponent={<Text style={shared.empty}>Sonuç bulunamadı.</Text>}
             />
           </>
         )}

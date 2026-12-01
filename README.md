@@ -15,7 +15,7 @@
 - **Detay** başlığı, yazarı, dize sayısını ve özgün İngilizce şiirin tamamını gösterir. Kaydırılabilir şiir metninin altında kaydetme ve çıkarma düğmesi bulunur.
 - **Kaydedilenler** kayıtları gösterir. Karttan Detay’a gidilebilir veya şiir doğrudan çıkarılabilir. Sekmenin rozeti güncel kayıt sayısını gösterir ve uygulama yeniden açıldığında geri yüklenir.
 
-Veri çalışma anında [PoetryDB · Emily Dickinson](https://poetrydb.org/author/Emily%20Dickinson) adresinden `fetch` ile gelir. Bağlantı hatasında Liste ekranı tekrar deneme seçeneği sunar.
+Veri çalışma anında [PoetryDB · Emily Dickinson](https://poetrydb.org/author/Emily%20Dickinson) adresinden `fetch` ile gelir. Bağlantı hatasında veya PoetryDB boş yanıt verdiğinde **Tekrar dene** düğmesi yeni bir istek başlatır.
 
 Uygulama JavaScript, React Native, Expo SDK 58, React Navigation Native Stack ve Bottom Tabs kullanır. `FlatList` şiirleri listeler, `TextInput` aramayı alır. `useState` kullanıcı arayüzünün durumunu, `useEffect` ağ isteğini ve başlangıçtaki kayıt okumasını yönetir.
 
