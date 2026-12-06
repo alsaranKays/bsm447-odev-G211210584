@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import PoemCard from '../PoemCard';
-import { fetchPoems } from '../poems';
+import { fetchPoems, filterPoemsByTitle } from '../poems';
 import { colors, shared } from '../theme';
 
 /** @param {{ navigation: import('../App').PoemNavigation }} props */
@@ -39,8 +39,7 @@ export default function ListScreen({ navigation }) {
     };
   }, [attempt]);
 
-  const query = search.trim().toLowerCase();
-  const filteredPoems = poems.filter((poem) => poem.title.toLowerCase().includes(query));
+  const filteredPoems = filterPoemsByTitle(poems, search);
 
   function retryLoading() {
     setStatus('loading');

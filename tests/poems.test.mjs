@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fetchPoems, normalizePoems, POETRY_API } from '../poems.js';
+import { fetchPoems, filterPoemsByTitle, normalizePoems, POETRY_API } from '../poems.js';
 
 const poem = {
   title: 'Sample title',
@@ -8,6 +8,16 @@ const poem = {
   lines: ['First line', '', '  Second line'],
   linecount: '2',
 };
+
+test('arama başlıkları boşlukları keserek büyük-küçük harfi yok sayar', () => {
+  const secondPoem = { ...poem, id: 'second', title: 'Hope Is the Thing with Feathers' };
+  const poems = [{ ...poem, id: 'first' }, secondPoem];
+
+  assert.deepEqual(filterPoemsByTitle(poems, '  hOpE '), [secondPoem]);
+  assert.deepEqual(filterPoemsByTitle(poems, '   '), poems);
+  assert.deepEqual(filterPoemsByTitle(poems, 'missing'), []);
+  assert.equal(poems.length, 2);
+});
 
 test('korunacak dizeleri ve API dize sayısını ayrı tutar', () => {
   const [result] = normalizePoems([poem]);

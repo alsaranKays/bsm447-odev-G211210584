@@ -2,6 +2,12 @@ export const POETRY_API = 'https://poetrydb.org/author/Emily%20Dickinson';
 
 /** @typedef {{ id: string, title: string, author: string, lines: string[], linecount: number }} Poem */
 
+/** @param {Poem[]} poems @param {string} query @returns {Poem[]} */
+export function filterPoemsByTitle(poems, query) {
+  const normalizedQuery = query.trim().toLowerCase();
+  return poems.filter((poem) => poem.title.toLowerCase().includes(normalizedQuery));
+}
+
 /** @param {unknown} data @returns {Poem[]} */
 export function normalizePoems(data) {
   if (!Array.isArray(data)) {
