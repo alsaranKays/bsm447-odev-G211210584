@@ -90,17 +90,29 @@ export default function ListScreen({ navigation }) {
 
         {status === 'ready' && (
           <>
-            <TextInput
-              accessibilityLabel="Şiir başlığı ara"
-              style={styles.search}
-              placeholder="Şiir başlığı ara"
-              placeholderTextColor={colors.muted}
-              value={search}
-              onChangeText={setSearch}
-              autoCapitalize="none"
-              autoCorrect={false}
-              returnKeyType="search"
-            />
+            <View style={styles.searchRow}>
+              <TextInput
+                accessibilityLabel="Şiir başlığı ara"
+                style={styles.search}
+                placeholder="Şiir başlığı ara"
+                placeholderTextColor={colors.muted}
+                value={search}
+                onChangeText={setSearch}
+                autoCapitalize="none"
+                autoCorrect={false}
+                returnKeyType="search"
+              />
+              {search.length > 0 && (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Aramayı temizle"
+                  onPress={() => setSearch('')}
+                  style={({ pressed }) => [styles.clearSearch, pressed && shared.pressed]}
+                >
+                  <Text style={styles.clearSearchLabel}>Temizle</Text>
+                </Pressable>
+              )}
+            </View>
             <Pressable
               accessibilityRole="button"
               onPress={openRandomPoem}
@@ -129,6 +141,7 @@ export default function ListScreen({ navigation }) {
 const styles = StyleSheet.create({
   content: { flex: 1, paddingHorizontal: 20, paddingTop: 22 },
   heading: { gap: 5, marginBottom: 19 },
+  searchRow: { position: 'relative', marginBottom: 9 },
   search: {
     backgroundColor: colors.surface,
     borderColor: colors.line,
@@ -136,10 +149,12 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     minHeight: 48,
     paddingHorizontal: 14,
-    marginBottom: 9,
+    paddingRight: 84,
     color: colors.ink,
     fontSize: 16,
   },
+  clearSearch: { position: 'absolute', right: 8, top: 4, minHeight: 40, justifyContent: 'center', paddingHorizontal: 8 },
+  clearSearchLabel: { color: colors.wine, fontWeight: '700' },
   count: { marginTop: 15, marginBottom: 8 },
   list: { paddingBottom: 10 },
   error: { color: colors.ink, textAlign: 'center', fontSize: 16, lineHeight: 23 },
