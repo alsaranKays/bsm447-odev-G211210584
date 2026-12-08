@@ -52,8 +52,8 @@ export default function ListScreen({ navigation }) {
   }
 
   function openRandomPoem() {
-    if (poems.length === 0) return;
-    openPoem(poems[Math.floor(Math.random() * poems.length)]);
+    if (filteredPoems.length === 0) return;
+    openPoem(filteredPoems[Math.floor(Math.random() * filteredPoems.length)]);
   }
 
   return (
@@ -115,8 +115,10 @@ export default function ListScreen({ navigation }) {
             </View>
             <Pressable
               accessibilityRole="button"
+              accessibilityState={{ disabled: filteredPoems.length === 0 }}
+              disabled={filteredPoems.length === 0}
               onPress={openRandomPoem}
-              style={({ pressed }) => [shared.button, pressed && shared.pressed]}
+              style={({ pressed }) => [shared.button, pressed && shared.pressed, filteredPoems.length === 0 && styles.disabledButton]}
             >
               <Text style={shared.buttonLabel}>Rastgele şiir</Text>
             </Pressable>
@@ -155,6 +157,7 @@ const styles = StyleSheet.create({
   },
   clearSearch: { position: 'absolute', right: 8, top: 4, minHeight: 40, justifyContent: 'center', paddingHorizontal: 8 },
   clearSearchLabel: { color: colors.wine, fontWeight: '700' },
+  disabledButton: { opacity: 0.5 },
   count: { marginTop: 15, marginBottom: 8 },
   list: { paddingBottom: 10 },
   error: { color: colors.ink, textAlign: 'center', fontSize: 16, lineHeight: 23 },
