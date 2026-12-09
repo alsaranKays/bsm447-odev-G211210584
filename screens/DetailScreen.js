@@ -51,7 +51,16 @@ const styles = StyleSheet.create({
   scroll: { padding: 20 },
   sheet: { backgroundColor: colors.surface, padding: 20, borderWidth: 1, borderColor: colors.line, borderRadius: 15 },
   title: { fontSize: 30, marginTop: 9, marginBottom: 12 },
-  poem: { borderTopWidth: 1, borderTopColor: colors.line, marginTop: 18, paddingTop: 18 },
+  poem: {
+    borderTopWidth: 1,
+    borderTopColor: colors.line,
+    borderLeftWidth: 3,
+    borderLeftColor: colors.wine,
+    backgroundColor: colors.blush,
+    borderRadius: 12,
+    marginTop: 18,
+    padding: 16,
+  },
   line: {
     fontFamily: serif,
     fontSize: 17,
