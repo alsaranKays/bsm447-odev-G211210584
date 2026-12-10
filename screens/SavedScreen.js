@@ -1,11 +1,11 @@
 import React from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFavorites } from '../FavoritesContext';
 import PoemCard from '../PoemCard';
 import { shared } from '../theme';
 
-/** @param {{ navigation: import('../App').PoemNavigation }} props */
+/** @param {{ navigation: { navigate: { (screen: 'Detay', params: { poem: import('../poems').Poem }): void, (screen: 'Liste'): void } } }} props */
 export default function SavedScreen({ navigation }) {
   const { savedPoems, changeSavedPoem } = useFavorites();
 
@@ -27,9 +27,18 @@ export default function SavedScreen({ navigation }) {
               onRemove={() => changeSavedPoem(item, false)}
             />
           )}
-          ListEmptyComponent={
-            <Text style={shared.empty}>Henüz şiir kaydetmediniz. Bir şiirin detayından kaydedebilirsiniz.</Text>
-          }
+          ListEmptyComponent={(
+            <View style={styles.emptyState}>
+              <Text style={shared.empty}>Henüz şiir kaydetmediniz. Bir şiirin detayından kaydedebilirsiniz.</Text>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => navigation.navigate('Liste')}
+                style={({ pressed }) => [shared.button, pressed && shared.pressed]}
+              >
+                <Text style={shared.buttonLabel}>Şiirlere göz at</Text>
+              </Pressable>
+            </View>
+          )}
         />
       </View>
     </SafeAreaView>
@@ -40,4 +49,5 @@ const styles = StyleSheet.create({
   content: { flex: 1, paddingHorizontal: 20, paddingTop: 22 },
   count: { marginTop: 7, marginBottom: 12 },
   list: { paddingBottom: 10 },
+  emptyState: { alignItems: 'center' },
 });
