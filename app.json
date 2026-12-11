@@ -29,6 +29,12 @@
         }
       ],
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "584236f9-157d-43dc-8472-4fa0d5955003"
+      }
+    },
+    "owner": "kays2004"
   }
 }
