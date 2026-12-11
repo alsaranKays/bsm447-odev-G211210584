@@ -11,9 +11,9 @@
 
 ## Uygulama
 
-- **Liste** PoetryDB’den Emily Dickinson şiirlerini alır. Başlıkta büyük/küçük harfe duyarsız arama yapar. Şiir kartlarında dize sayısını gösterir ve 14 dizeye kadar **Kısa**, daha uzun şiirlerde **Uzun** rozeti kullanır. **Rastgele şiir** bütün şiirler arasından seçim yapar.
+- **Liste** PoetryDB’den Emily Dickinson şiirlerini alır. Başlıkta büyük/küçük harfe duyarsız arama yapar. Şiir kartlarında dize sayısını gösterir ve 14 dizeye kadar **Kısa**, daha uzun şiirlerde **Uzun** rozeti kullanır. **Rastgele şiir** mevcut arama sonuçları arasından (arama boşken bütün şiirlerden) seçim yapar.
 - **Detay** başlığı, yazarı, dize sayısını ve özgün İngilizce şiirin tamamını gösterir. Kaydırılabilir şiir metninin altında kaydetme ve çıkarma düğmesi bulunur.
-- **Kaydedilenler** kayıtları gösterir. Karttan Detay’a gidilebilir veya şiir doğrudan çıkarılabilir. Sekmenin rozeti güncel kayıt sayısını gösterir ve uygulama yeniden açıldığında geri yüklenir.
+- **Kaydedilenler** kayıtları gösterir ve başlığa göre arama yapar. Karttan Detay’a gidilebilir veya şiir doğrudan çıkarılabilir. Sekmenin rozeti güncel kayıt sayısını gösterir ve uygulama yeniden açıldığında geri yüklenir.
 
 Veri çalışma anında [PoetryDB · Emily Dickinson](https://poetrydb.org/author/Emily%20Dickinson) adresinden `fetch` ile gelir. Bağlantı hatasında veya PoetryDB boş yanıt verdiğinde **Tekrar dene** düğmesi yeni bir istek başlatır.
 
@@ -47,13 +47,17 @@ npx expo export --platform android
 
 ## Android APK
 
-`eas.json` içindeki `preview` profili Android APK üretir. EAS hesabıyla giriş yaptıktan sonra şu komutu çalıştırın.
+**[Şiir Antolojisi 1.0.0 — Android APK indir](https://github.com/alsaranKays/bsm447-odev-G211210584/releases/download/v1.0.0/Siir-Antolojisi-G211210584.apk)**
+
+APK, Expo EAS Build ile `preview` profilinde başarıyla üretildi. [GitHub sürüm sayfası](https://github.com/alsaranKays/bsm447-odev-G211210584/releases/tag/v1.0.0) · [EAS derleme kaydı](https://expo.dev/accounts/kays2004/projects/bsm447-siirantolojisi/builds/c551bcb7-a27f-4331-8619-e09b6506247f).
+
+APK dosyasını Android telefonunuza indirip açarak kurabilirsiniz. Dosya SHA-256: `d341b8742a8b86100ab1f12e96ee772b59dbc87f44dafb663b088430e26c42e6`.
+
+Yeni bir APK üretmek için `eas.json` içindeki `preview` profilini kullanın. EAS hesabıyla giriş yaptıktan sonra şu komutu çalıştırın.
 
 ```bash
 npx eas-cli@latest build -p android --profile preview
 ```
-
-APK indirme bağlantısı henüz yayımlanmadı. APK üretimi EAS oturumu gerektiriyor.
 
 ## Ekran görüntüleri ve uygulama turu
 
